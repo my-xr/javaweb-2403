@@ -10,8 +10,10 @@ import com.gzu.ctts.mapper.UserRoleMapper;
 import com.gzu.ctts.mapper.result.UserRoleResult;
 import com.gzu.ctts.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,6 +26,8 @@ public class UserServiceImpl implements UserService {
     private final UserRoleMapper userRoleMapper;
 
     private final RoleMapper roleMapper;
+
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public User getUserById(Long id) {
@@ -61,7 +65,21 @@ public class UserServiceImpl implements UserService {
         List<Long> userIds = users.stream().map(User::getId).toList();
         List<UserRoleResult> userRoleResults = userRoleMapper.selectUserRoleList(userIds);
 
-        for(User user : users){
+//        for(User user : users){
+//            List<Role> roles = new ArrayList<>();
+//            for(UserRoleResult userRoleResult : userRoleResults){
+//                if(userRoleResult.getUserId().equals(user.getId())){
+//                    Role role = new Role();
+//                    role.setId(userRoleResult.getRoleId());
+//                    role.setRoleName(userRoleResult.getRoleName());
+//                    role.setRoleCode(userRoleResult.getRoleCode());
+//                    roles.add(role);
+//                }
+//            }
+//            user.setRoles(roles);
+//        }
+
+        users.forEach(user -> {
             List<Role> roles = new ArrayList<>();
             for(UserRoleResult userRoleResult : userRoleResults){
                 if(userRoleResult.getUserId().equals(user.getId())){
@@ -73,9 +91,19 @@ public class UserServiceImpl implements UserService {
                 }
             }
             user.setRoles(roles);
-        }
+        });
 
         return users;
+    }
+
+    @Override
+    public User register(User user) {
+        user.setCreateTime(LocalDateTime.now().toString());
+        user.setUpdateTime(LocalDateTime.now().toString());
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        userMapper.insert(user);
+        user.setPassword("");
+        return user;
     }
 
 

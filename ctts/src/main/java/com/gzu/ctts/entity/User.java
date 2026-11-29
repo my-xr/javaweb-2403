@@ -15,7 +15,7 @@ public class User {
     private String realName;
     private String phone;
     private String email;
-    private String status;
+    private Integer status;
     private String createTime;
     private String updateTime;
 

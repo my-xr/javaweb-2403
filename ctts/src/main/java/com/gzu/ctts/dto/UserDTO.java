@@ -13,7 +13,7 @@ public class UserDTO {
     private String realName;
     private String phone;
     private String email;
-    private String status;
+    private Integer status;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private String createTime;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")

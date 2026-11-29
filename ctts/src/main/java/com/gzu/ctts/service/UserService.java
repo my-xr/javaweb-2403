@@ -10,4 +10,6 @@ public interface UserService {
     User getUserById(Long id);
 
     List<User> getUsersWithRole(IPage<User> page);
+
+    User register(User user);
 }
