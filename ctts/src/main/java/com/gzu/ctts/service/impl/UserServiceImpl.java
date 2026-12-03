@@ -1,5 +1,7 @@
 package com.gzu.ctts.service.impl;
 
+import cn.dev33.satoken.stp.SaTokenInfo;
+import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.gzu.ctts.common.jwt.JwtUtil;
@@ -126,7 +128,10 @@ public class UserServiceImpl implements UserService {
 
         if (match){
             // 返回token
-            return jwtUtil.generateToken(user.getId(), user.getUsername(), "");
+            StpUtil.login(user.getId());
+            SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
+
+            return tokenInfo.getTokenValue();
         } else {
             return "用户名或密码错误";
         }

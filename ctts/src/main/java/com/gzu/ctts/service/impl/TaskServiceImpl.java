@@ -1,27 +1,30 @@
 package com.gzu.ctts.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.gzu.ctts.dao.TaskDAO;
 import com.gzu.ctts.dto.TaskDTO;
 import com.gzu.ctts.entity.Task;
 import com.gzu.ctts.mapper.TaskMapper;
 import com.gzu.ctts.service.TaskService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.gzu.ctts.service.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class TaskServiceImpl implements TaskService {
 
-    @Autowired
-    private TaskMapper taskMapper;
+    private final TaskMapper taskMapper;
 
     @Override
     public List<Task> getTasks() {
+
+        // 根据用户ID 查询用户角色
+
         return taskMapper.selectList(null);
+
     }
 
     @Override
