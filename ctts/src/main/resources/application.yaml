@@ -29,4 +29,9 @@ mybatis-plus:
       # logic-delete-value: 1
       # logic-not-delete-value: 0
 
-
+ctts:
+  jwt:
+    # 密钥至少 32 字节（256 位），生产环境务必通过环境变量覆盖
+    secret: "aB3dEfGhIjKlMnOpQrStUvWxYz1234567890AbCdEfGhIjKlMnOpQrStUv"
+    # Token 有效期：7200000 毫秒 = 2 小时
+    expiration: 7200000

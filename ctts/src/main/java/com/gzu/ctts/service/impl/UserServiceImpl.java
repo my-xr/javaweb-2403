@@ -2,6 +2,8 @@ package com.gzu.ctts.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.gzu.ctts.common.jwt.JwtUtil;
+import com.gzu.ctts.dto.LoginUserDTO;
 import com.gzu.ctts.entity.Role;
 import com.gzu.ctts.entity.User;
 import com.gzu.ctts.mapper.RoleMapper;
@@ -28,6 +30,8 @@ public class UserServiceImpl implements UserService {
     private final RoleMapper roleMapper;
 
     private final PasswordEncoder passwordEncoder;
+
+    private final JwtUtil jwtUtil;
 
     @Override
     public User getUserById(Long id) {
@@ -81,8 +85,8 @@ public class UserServiceImpl implements UserService {
 
         users.forEach(user -> {
             List<Role> roles = new ArrayList<>();
-            for(UserRoleResult userRoleResult : userRoleResults){
-                if(userRoleResult.getUserId().equals(user.getId())){
+            for (UserRoleResult userRoleResult : userRoleResults) {
+                if (userRoleResult.getUserId().equals(user.getId())) {
                     Role role = new Role();
                     role.setId(userRoleResult.getRoleId());
                     role.setRoleName(userRoleResult.getRoleName());
@@ -104,6 +108,28 @@ public class UserServiceImpl implements UserService {
         userMapper.insert(user);
         user.setPassword("");
         return user;
+    }
+
+    @Override
+    public String login(LoginUserDTO userDTO) {
+        // 1. userDTO username 查找用户，
+        LambdaQueryWrapper<User> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(User::getUsername, userDTO.getUsername());
+        User user = userMapper.selectOne(lambdaQueryWrapper);
+
+        if (user == null){
+            return "用户名或密码错误";
+        }
+
+        // 验证密码是否匹配
+        boolean match = passwordEncoder.matches(userDTO.getPassword(), user.getPassword());
+
+        if (match){
+            // 返回token
+            return jwtUtil.generateToken(user.getId(), user.getUsername(), "");
+        } else {
+            return "用户名或密码错误";
+        }
     }
 
 

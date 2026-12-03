@@ -2,6 +2,7 @@ package com.gzu.ctts.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.gzu.ctts.common.Result;
+import com.gzu.ctts.dto.LoginUserDTO;
 import com.gzu.ctts.dto.UserDTO;
 import com.gzu.ctts.entity.User;
 import com.gzu.ctts.service.UserService;
@@ -29,11 +30,16 @@ public class UserController {
     }
 
     // 用户注册
-    @PostMapping
+    @PostMapping("/register")
     public Result<User> register(@RequestBody UserDTO userDTO) {
         User user = new User();
         BeanUtils.copyProperties(userDTO, user);
         return Result.success(userService.register(user));
+    }
+
+    @PostMapping("/login")
+    public Result<String> login(@RequestBody LoginUserDTO userDTO) {
+        return Result.success(userService.login(userDTO));
     }
 
 }
